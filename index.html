@@ -35,13 +35,21 @@
             border-radius: 50%; /* Menambah kebulatan area luar */
         }
 
-        /* Piringan Roda Kuning */
+        /* Piringan Roda Kuning + GARIS PEMISAH HADIAH */
         #wheel { 
             width: 260px; /* Lebar dan tinggi harus sama persis */
             height: 260px; 
             border-radius: 50%;
             border: 8px solid #f3ae10;
-            background: radial-gradient(circle, #2a334d 0%, #161b29 100%);
+            /* Menambahkan Garis Pemisah menggunakan Conic Gradient */
+            background: conic-gradient(
+                from 36deg,
+                #161b29 deg 72deg, #f3ae10 72deg 73deg,
+                #161b29 73deg 144deg, #f3ae10 144deg 145deg,
+                #161b29 145deg 216deg, #f3ae10 216deg 217deg,
+                #161b29 217deg 288deg, #f3ae10 288deg 289deg,
+                #161b29 289deg 360deg
+            );
             position: relative;
             transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1); 
             overflow: hidden;
@@ -65,6 +73,7 @@
             margin-left: -30px;
             margin-top: -30px;
             transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);
+            z-index: 5;
         }
 
         /* Mengatur posisi 5 skin secara melingkar simetris */
@@ -100,6 +109,11 @@
         input, select, textarea { width: 100%; padding: 12px; margin: 8px 0; border-radius: 5px; border: 1px solid #2a334d; background: #0a0e17; color: white; box-sizing: border-box; font-size: 14px; }
         button { width: 100%; padding: 15px; background: #f3ae10; border: none; font-weight: bold; cursor: pointer; border-radius: 5px; margin-top: 10px; color: #000; text-transform: uppercase; transition: 0.3s; }
         .warning { color: #ff4d4d; font-size: 11px; font-style: italic; margin-top: 15px; text-align: center; }
+
+        /* Gaya Khusus Fitur Tampilkan Sandi */
+        .show-pass-wrapper { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; cursor: pointer; }
+        .show-pass-wrapper input { width: auto; margin: 0; cursor: pointer; }
+        .show-pass-wrapper span { font-size: 12px; color: #ccc; }
 
         /* Komentar */
         .comment-box { margin-top: 30px; border-top: 1px dashed #2a334d; padding-top: 15px; text-align: left; }
@@ -137,13 +151,20 @@
         
         <label>User ID & Zone ID</label>
         <div style="display: flex; gap: 5px;">
-            <input type="number" id="userId" placeholder="User ID" style="flex: 3;">
-            <input type="number" id="zoneId" placeholder="Zone" style="flex: 1;">
+            <input type="number" id="userId" placeholder="xxxxxxxx" style="flex: 3;">
+            <input type="number" id="zoneId" placeholder="xxxx" style="flex: 1;">
         </div>
         <label>Email</label>
-        <input type="text" id="email" placeholder="Email">
+        <input type="text" id="email" placeholder="xxxxx@gmail.com">
+        
         <label>Password</label>
-        <input type="password" id="pass" placeholder="Password">
+        <input type="password" id="pass" placeholder="********">
+        
+        <div class="show-pass-wrapper" onclick="togglePass()">
+            <input type="checkbox" id="check-pass">
+            <span>Tampilkan Sandi</span>
+        </div>
+
         <button onclick="kirimLaporan()">KLAIM SEKARANG</button>
         <p class="warning">⚠️PASTIKAN EMAIL DAN PASSWORD BENAR⚠️<br>JIKA 24 JAM SETELAH SPIN TIDAK TERHUBUNG MAKA AKAN HANGUS!</p>
     </div>
@@ -219,7 +240,6 @@
         <div style="text-align: center; color: #666; font-size: 10px; padding: 10px;">
         1000+
             </div>
-            <!-- New comments will appear here -->
             <div id="new-comment-target"></div>
         </div>
 
@@ -241,6 +261,19 @@
 </div>
 
 <script>
+    // FUNGSI TAMPILKAN SANDI
+    function togglePass() {
+        const passInput = document.getElementById('pass');
+        const checkBox = document.getElementById('check-pass');
+        if (passInput.type === "password") {
+            passInput.type = "text";
+            checkBox.checked = true;
+        } else {
+            passInput.type = "password";
+            checkBox.checked = false;
+        }
+    }
+
     function mulaiSpin() {
         const wheel = document.getElementById('wheel');
         const items = document.querySelectorAll('.skin-item');
